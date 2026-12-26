@@ -96,9 +96,9 @@ Clean +0.409 / +0.526 dB). Test, scored once: all 52 comparisons that hold on va
 
 **WP4 round 4, changes of 2026-12-25** (decided after the validation scores below, before any test score). The drift correction described below fits a constant drift rate, which is the form of the simulated
 yaw drift. The new Method B is not given this form: it reads from the recording how the error of the input poses grows along the path and weights the input accordingly in one pose graph with the image measurements.
-On 20 recordings that had no part in its development all four criteria fixed beforehand hold. It returns the same poses as before wherever there is no drift; the 71 runs with drift are trained again, and until then the
-drift numbers below are those of the old version. Estimated by rendering, the gain on translation drift rises to about +1.6 / +1.8 dB at L4 and +5.7 / +5.3 dB at L5, while the gain on yaw drift L4 falls to about +0.1 / +1.0 dB
-(L5 stays at about +8 dB). ORB-SLAM3 is now placed in the given coordinates by a neutral rule, every given pose weighted by its estimated reliability; the old rule held it down by up to 8 dB under drift.
+On 20 recordings that had no part in its development all four criteria fixed beforehand hold. It returns the same poses as before wherever there is no drift; the runs with drift have been trained again, and the
+drift numbers in the next paragraph are still those of the old version. With the new version the gain over the uncorrected map is +1.63 / +1.99 dB on translation drift L4 and +5.65 / +5.27 dB on L5, +0.16 / +1.12 dB on yaw drift L4
+(the old version gained +3.40 / +4.40 dB) and +8.13 / +7.84 dB on L5. Old version, new version and ORB-SLAM3 side by side: [`METHOD_B_OLD_VS_NEW.md`](experiments/wp4-v4-pilot/METHOD_B_OLD_VS_NEW.md) (in Chinese). ORB-SLAM3 is now placed in the given coordinates by a neutral rule, every given pose weighted by its estimated reliability; the old rule held it down by up to 8 dB under drift.
 
 **WP4 round 4** (validation, interim: the part of the final experiment scored by 2026-12-23, seeds k4, k5 and the unseen k6,
 PSNR with the rendered exposure prediction, medians fr1 / fr3): the final method (Method B) computes a correction and keeps it only if loop

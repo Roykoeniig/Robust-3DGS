@@ -22,9 +22,11 @@ def get(cid, q, s, key):
     v = [R.val(cid, CFG[q], s, k, key) for k in SEEDS]
     return None if any(x is None for x in v) else v
 
-def results():
-    fig = plt.figure(figsize=(6.8, 4.1)); H = 4.1
-    top = fig.add_gridspec(2, 5, left=0.078, right=0.968, top=1 - 0.42 / H, bottom=1 - 2.33 / H, wspace=0.08, hspace=0.12)
+def results(name="wp4_results_final", H=4.1, a=(0.42, 2.33), b0=2.86, foot=0.34, ylab="PSNR relative to Clean [dB]", lb=2.66):
+    """a: top and bottom of the curves, b0: top of the lower part, foot: its lower margin, lb: letter b, all in inches from the top (foot from the bottom)"""
+    fig = plt.figure(figsize=(6.8, H))
+    top = fig.add_gridspec(2, 5, left=0.078, right=0.968, top=1 - a[0] / H, bottom=1 - a[1] / H, wspace=0.08, hspace=0.12)
+    ymid = 1 - sum(a) / 2 / H
     for r, s in enumerate(SCENES):
         for c, (kd, title) in enumerate(KINDS):
             ax = fig.add_subplot(top[r, c]); cids = ["clean"] + ["%s%d" % (kd, l) for l in (3, 4, 5)]; base = get("clean", "frozen", s, "psnr")
@@ -43,8 +45,8 @@ def results():
             for sp in ("top", "right", "left"): ax.spines[sp].set_visible(False)
             if not r: ax.set_title(title, fontsize=8.5, pad=3)
             if c == 4: ax.text(1.05, 0.5, "%s scene" % NAME[s], rotation=270, ha="left", va="center", fontsize=8.5, transform=ax.transAxes)
-    fig.text(0.012, 1 - 1.375 / H, "PSNR relative to Clean [dB]", rotation=90, ha="center", va="center", fontsize=8.5)
-    low = fig.add_gridspec(1, 4, left=0.155, right=0.968, top=1 - 2.86 / H, bottom=0.34 / H, wspace=0.1)
+    fig.text(0.012, ymid, ylab, rotation=90, ha="center", va="center", fontsize=8.5)
+    low = fig.add_gridspec(1, 4, left=0.155, right=0.968, top=1 - b0 / H, bottom=foot / H, wspace=0.1)
     rows = [("clean", "Clean")] + [(k + "5", t) for k, t in KINDS]
     for c, (key, s) in enumerate((k, s) for k in ("centre_rmse_cm", "rot_rms_deg") for s in SCENES):
         ax = fig.add_subplot(low[0, c])
@@ -61,7 +63,7 @@ def results():
     b = low[0, 0].get_position(fig), low[0, 1].get_position(fig), low[0, 2].get_position(fig), low[0, 3].get_position(fig)
     fig.text((b[0].x0 + b[1].x1) / 2, 0.03 / H, "centre error at L5 [cm]", ha="center", va="bottom", fontsize=8.5); fig.text((b[2].x0 + b[3].x1) / 2, 0.03 / H, r"rotation error at L5 [$^\circ$]", ha="center", va="bottom", fontsize=8.5)
     fig.legend(handles=[Line2D([], [], color=STYLE[q][1], marker=STYLE[q][2], ms=STYLE[q][3] * 0.9, mec=SURF, mew=0.6, lw=1.5, label=LABEL[q]) for q in ORDER], loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.523, 1.012), handlelength=2.0, columnspacing=2.0, fontsize=8.5)
-    R.letter(fig, 0.004, 1 - 0.2 / H, "a"), R.letter(fig, 0.004, 1 - 2.66 / H, "b"); R.save(fig, "wp4_results_final")
+    R.letter(fig, 0.004, 1 - 0.2 / H, "a"), R.letter(fig, 0.004, 1 - lb / H, "b"); R.save(fig, name)
 
 def examples():
     from matplotlib.patches import Rectangle
@@ -77,5 +79,25 @@ def examples():
         for q in (a, b): q.set_xticks([]), q.set_yticks([]), [sp.set_visible(False) for sp in q.spines.values()]
     R.save(fig, "wp4_examples_final"); print("view", idx["image"]["view"])
 
+def examples_column():
+    """the same view in one column: the camera image and five enlarged parts"""
+    from matplotlib.patches import Rectangle
+    from PIL import Image
+    D = R.ROOT / "data/renders_final"; idx = {e["config"]: e for e in json.load(open(D / "index.json"))}; (px, py), (x0, y0) = CROP
+    W, g, t = 3.4, 0.03, 0.16; w = (W - 2 * g) / 3; h = w * 0.75; FH = 2 * (h + t); fig = plt.figure(figsize=(W, FH))
+    for i, (cfg, title) in enumerate([("image", "camera image"), ("image", "camera image, enlarged"), ("frozen", "Frozen"), ("nf", "Method A (H)"), ("ext", "ORB-SLAM3"), ("b6", "Method B")]):
+        r, c = divmod(i, 3); im = np.array(Image.open(D / idx[cfg]["file"])); a = fig.add_axes([c * (w + g) / W, 1 - (r + 1) * (h + t) / FH, w / W, h / FH]); a.set_title(title, fontsize=7.5, pad=2)
+        if i == 0:
+            a.imshow(im, interpolation="antialiased"); a.add_patch(Rectangle((x0, y0), 160, 120, fill=False, ec="white", lw=1.6)), a.add_patch(Rectangle((x0, y0), 160, 120, fill=False, ec=INK, lw=0.7))
+        else:
+            a.imshow(im[y0:y0 + 120, x0:x0 + 160], interpolation="bicubic")
+            for col, lw in (("white", 1.7), ("#d6006c", 0.8)): a.axvline(px - x0, color=col, lw=lw), a.axhline(py - y0, color=col, lw=lw)
+            a.set_xlim(-0.5, 159.5), a.set_ylim(119.5, -0.5)
+            if idx[cfg]["psnr"]: a.text(0.97, 0.05, "%.1f dB" % idx[cfg]["psnr"], transform=a.transAxes, ha="right", va="bottom", fontsize=7, color="white", bbox=dict(boxstyle="round,pad=0.2", fc=(0, 0, 0, 0.62), ec="none"))
+        a.set_xticks([]), a.set_yticks([]), [sp.set_visible(False) for sp in a.spines.values()]
+    R.save(fig, "wp4_examples_column")
+
 CROP = (274, 257), (190, 193)                 # landmark pixel and corner of the 160 x 120 part in the shown view
-if __name__ == "__main__": results(); examples()
+if __name__ == "__main__":
+    results(); examples()                     # for the first tab of wp4_sixth.html
+    results("wp4_results_compact", 3.25, (0.38, 1.82), 2.23, 0.32, "PSNR rel. to Clean [dB]", 2.08); examples_column()      # for wp4_new.tex
