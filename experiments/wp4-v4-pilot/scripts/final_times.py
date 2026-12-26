@@ -27,6 +27,7 @@ import final_v23 as FV  # noqa: E402  (paths, cell names; nothing runs on import
 
 K = 4
 SOLVES = ("clean", "rot5", "yaw5")                     # nothing to correct, jitter, drift
+MODE = "b6"                                            # Method B (rule 23.42)
 METHODS = ("frozen", "nf", "nf_depth_e")
 BUSY = ("robust3dgs.v3.train_v3", "final_v23.py train", "final_v23.py prep", "score_v23.py", "robust3dgs.v3.psolve", "diag_noise_frames.py")
 
@@ -73,16 +74,17 @@ def cmd_cpu(root, a):
         run("%s loop match" % s, [FV.PY, "-m", "robust3dgs.v3.psolve", "loopmatch", *base, "--pkg", c, "--cache-root", root / "loop"], root)
         add(root, step="loop match", scene=s, s=newest(root / "loop", "meta.json")["build_time_s"])
         for cores, pin in (("one core", 2), ("all cores", None)):
-            for cid in ("clean",) if a.trial else SOLVES:
+            for cid in ("yaw5",) if a.trial else SOLVES:
                 if a.trial and pin is None:
                     continue
                 out = root / ("out_" + cores.replace(" ", "_"))
                 run("%s solve %s, %s" % (s, cid, cores), [FV.PY, "-m", "robust3dgs.v3.psolve", "solve", *base, "--pkg", FV.cname(s, cid, K),
-                    "--cache-root", root / "match", "--loop-cache-root", root / "loop", "--k", K, "--mode", "e1h", "--out", out], root, pin)
-                d = out / s / "traj" / FV.traj_dir(s, cid, K, "e1h").name
+                    "--cache-root", root / "match", "--loop-cache-root", root / "loop", "--k", K, "--mode", MODE, "--out", out], root, pin)
+                d = out / s / "traj" / FV.traj_dir(s, cid, K, MODE).name
                 cost = json.load(open(d / "cost.json"))
                 import numpy as np
-                same = float(np.abs(FV.load_Y(d) - FV.load_Y(FV.traj_dir(s, cid, K, "e1h"))).max())
+                ref = FV.traj_dir(s, cid, K, MODE if FV.SP.has_drift(cid) else FV.OLD_B)       # without drift the poses are those of e1h
+                same = float(np.abs(FV.load_Y(d) - FV.load_Y(ref)).max())
                 add(root, step="solve", scene=s, cid=cid, cores=cores, s=cost["solve_total_wall_s"], edges_s=cost["gap_edges_wall_s"],
                     backend_s=cost["backend_wall_s"], cloud_s=cost["cloud_build_s"], differs_from_the_experiment=same)
 
