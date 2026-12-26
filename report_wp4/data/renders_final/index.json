@@ -1,0 +1,47 @@
+[
+ {
+  "scene": "fr1",
+  "cid": "rot5",
+  "k": 6,
+  "view": "rgb/1305031467.459692.png",
+  "config": "frozen",
+  "file": "fr1_rot5_frozen.png",
+  "psnr": 13.5700091692431
+ },
+ {
+  "scene": "fr1",
+  "cid": "rot5",
+  "k": 6,
+  "view": "rgb/1305031467.459692.png",
+  "config": "nf",
+  "file": "fr1_rot5_nf.png",
+  "psnr": 14.223208177525425
+ },
+ {
+  "scene": "fr1",
+  "cid": "rot5",
+  "k": 6,
+  "view": "rgb/1305031467.459692.png",
+  "config": "ext",
+  "file": "fr1_rot5_ext.png",
+  "psnr": 13.84808920312075
+ },
+ {
+  "scene": "fr1",
+  "cid": "rot5",
+  "k": 6,
+  "view": "rgb/1305031467.459692.png",
+  "config": "b6",
+  "file": "fr1_rot5_b6.png",
+  "psnr": 16.025828345465555
+ },
+ {
+  "scene": "fr1",
+  "cid": "rot5",
+  "k": 6,
+  "view": "rgb/1305031467.459692.png",
+  "config": "image",
+  "file": "fr1_rot5_image.png",
+  "psnr": null
+ }
+]
