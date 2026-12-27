@@ -1,4 +1,4 @@
-# Final experiment (rules section 23), validation, 2026-12-27T00:30:35
+# Final experiment (rules section 23), validation, 2026-12-27T05:40:29
 
 PSNR deltas in dB; P for gain configurations, N for plain ones. Verdicts only where all 3 seeds exist in both scenes (holds / holds in reverse / maintained / undecided; 'k6 ok' = k6 confirms the direction). B = b6 (not told the form of the drift, rule 23.42); e1h = Method B before that, with a constant-rate model of the drift (rule 23.25), the same without drift; e1s = the same corrections with the fixed limits, trained on 1a only.
 
@@ -1517,6 +1517,7 @@ Runs with a depth MAE above 1.5 m: none
 | yaw4 | frozen | fr3 | 4 | 18.20 | 25.07 | 0.838 | 0.183 | 1.21 / 4.54 |
 | yaw4 | frozen | fr3 | 5 | 18.16 | 25.01 | 0.838 | 0.184 | 1.16 / 4.18 |
 | yaw4 | frozen | fr3 | 6 | 18.23 | 25.07 | 0.838 | 0.184 | 1.20 / 4.54 |
+| yaw4 | b6 | fr1 | 4 | 19.10 | 25.81 | 0.855 | 0.162 | 0.71 / 1.16 |
 | dtr4 | frozen | fr1 | 4 | 16.73 | 24.26 | 0.819 | 0.200 | 0.44 / 1.83 |
 | dtr4 | frozen | fr1 | 5 | 16.66 | 23.99 | 0.816 | 0.202 | 0.47 / 1.95 |
 | dtr4 | frozen | fr1 | 6 | 18.49 | 24.40 | 0.826 | 0.191 | 0.40 / 2.00 |
@@ -1605,16 +1606,19 @@ Runs with a depth MAE above 1.5 m: none
 | rot5 | ext | +3.28 / -0.14 | -1.77 / -2.21 | 6 |
 | trans5 | ext | +5.36 / +0.69 | -1.92 / -3.16 | 6 |
 | mix5 | ext | +2.83 / -1.13 | +0.42 / -1.92 | 6 |
+| yaw4 | ext | +5.32 / – | +1.79 / – | 1 |
 | dtr4 | ext | +4.43 / – | +0.36 / – | 1 |
 | clean | nf | +5.96 / +5.51 | -2.25 / -1.33 | 6 |
 | rot5 | nf | +3.27 / +3.53 | -0.56 / +0.76 | 6 |
 | trans5 | nf | +3.85 / +3.20 | -4.67 / -1.69 | 6 |
 | mix5 | nf | +3.25 / +3.86 | +1.43 / +2.95 | 6 |
+| yaw4 | e1h | -3.16 / – | +0.73 / – | 1 |
 | dtr4 | e1h | +0.00 / – | +0.00 / – | 1 |
 | clean | frozen | +0.00 / +0.00 | +0.00 / +0.00 | 6 |
 | rot5 | frozen | +3.69 / +4.64 | +7.82 / +8.39 | 6 |
 | trans5 | frozen | +3.23 / +4.16 | +5.59 / +7.02 | 6 |
 | mix5 | frozen | +4.44 / +4.35 | +10.09 / +9.07 | 6 |
+| yaw4 | frozen | +0.24 / – | +1.32 / – | 1 |
 | dtr4 | frozen | +0.00 / – | +0.00 / – | 1 |
 
 ## Wall time per stage (median, s; Intel Core Ultra 9 275HX, RTX 5070 Ti Laptop; CPU stages often ran in parallel with training)
@@ -1622,7 +1626,7 @@ Runs with a depth MAE above 1.5 m: none
 | stage | median s | n |
 |---|---|---|
 | P (metering + GP, val render) | 4.7 | 629 |
-| TTO (all val views, 300 steps) | 170.9 | 126 |
+| TTO (all val views, 300 steps) | 170.8 | 127 |
 | back end (b3) | 0.0 | 56 |
 | back end (b3s) | 0.0 | 32 |
 | back end (b6) | 306.5 | 102 |

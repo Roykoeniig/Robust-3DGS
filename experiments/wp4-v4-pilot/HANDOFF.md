@@ -7,7 +7,9 @@
 
 ## 0. 正在运行（新会话先看这里；2026-12-22 03:00 更新，之后多次补充）
 
-**12-27 02:30 补充（最新）**：耗时量完（`outputs/final_v23/final_times.json`）。desk / office，秒：匹配合计 61 / 48，Method B 解算 294 到 317 / 144 到 160，训练 Frozen 532 / 575、Method A 562 / 635。gpu 部分第一次因为负载 4.4 没有启动，所以在两个 run 之间停下测试集打分，补量后接着打。正文的测试集打分在跑，日志 `main_test_run2.log`、`test_main_2.log`（WSL `~/wp4v4p/outputs/final_v23/`）；同一个脚本打完分会自动重新启动编排 v8。
+**12-27 06:00 补充（最新）**：正文的测试集 05:40 打完，没有失败；ORB-SLAM3 加权摆放的测试分数也渲染好了。对照见 [`MAIN_TEXT_TEST_SCORES.md`](MAIN_TEXT_TEST_SCORES.md)，判定不改。结果图已重画（Method A 的 L3、L4 是实线）。编排 v8 自动重启，在跑附录：TTO → `ablation` → `show` → `a_variants` → `schedules` → `robust_plain`；全部训完后手动执行 `score_v23.sh wp4v4p_bundle_20261226t test --final`（只会打还没打过的）。从现在起 Method B、门槛、标定、正文配置都不能改。
+
+**12-27 02:30 补充**：耗时量完（`outputs/final_v23/final_times.json`）。desk / office，秒：匹配合计 61 / 48，Method B 解算 294 到 317 / 144 到 160，训练 Frozen 532 / 575、Method A 562 / 635。gpu 部分第一次因为负载 4.4 没有启动，所以在两个 run 之间停下测试集打分，补量后接着打。正文的测试集打分在跑，日志 `main_test_run2.log`、`test_main_2.log`（WSL `~/wp4v4p/outputs/final_v23/`）；同一个脚本打完分会自动重新启动编排 v8。
 
 **12-27 00:35 补充**：`a_levels` 训完并打完分（36 次，没有失败）。Method A（H）比 Frozen，desk / office：L3 低 4 到 6 dB，L4 低 0.9 到 3.3 dB，只有 L5 的旋转和混合抖动两个场景都更高；Method B 在三种抖动的每一档都比它高（成立）。正文的判定写在 [`MAIN_TEXT_VERDICTS.md`](MAIN_TEXT_VERDICTS.md)。编排 v8 已停，接着量耗时、给正文的测试集打分，然后自动重新启动编排。
 - 之后要做：重画结果图；ORB-SLAM3 的加权摆放要在测试视角上另外渲染一次（官方测试分数是规则 23.5 的摆放）。

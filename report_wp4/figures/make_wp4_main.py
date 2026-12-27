@@ -2,8 +2,8 @@
 """The two result figures of the main text with the final Method B (b6, rule 23.42) and ORB-SLAM3 in the weighted placement (rule 23.41):
     wp4_results_final   a: PSNR against the size of the error, b: errors of the training poses at L5
     wp4_examples_final  one evaluation view of the desk scene, Rotation L5
-Reads final_v23.json, diagnostics/orb_levels.json and ../data/renders_final (both from scripts/explore/orb_levels.py).  Method A has no runs at L3 and L4 yet; its line is dotted there and becomes
-solid when the scores exist.   python make_wp4_main.py"""
+Reads final_v23.json, diagnostics/orb_levels.json and ../data/renders_final (both from scripts/explore/orb_levels.py).  A line is dotted where a level has no runs
+(none left since 2026-12-27).   python make_wp4_main.py"""
 import json
 import statistics as st
 import make_results as R

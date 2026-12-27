@@ -1028,6 +1028,25 @@
    "median_trans_change_cm": 4.541869640350342
   },
   {
+   "cid": "yaw4",
+   "config": "b6",
+   "scene": "fr1",
+   "k": 4,
+   "run": "fr1_drift_yaw_0p165degpm_k4_b6",
+   "before": {
+    "psnr": 19.10386477576362,
+    "ssim": 0.664483388264974,
+    "lpips": 0.2172869679828485
+   },
+   "after": {
+    "psnr": 25.80821779039171,
+    "ssim": 0.8549805631240209,
+    "lpips": 0.16195752813170353
+   },
+   "median_rot_change_deg": 0.708286464214325,
+   "median_trans_change_cm": 1.157132625579834
+  },
+  {
    "cid": "dtr4",
    "config": "frozen",
    "scene": "fr1",
@@ -2587,6 +2606,18 @@
    "n_after": 6
   },
   {
+   "cid": "yaw4",
+   "other": "ext",
+   "before": {
+    "fr1": 5.319600343704224
+   },
+   "n_before": 1,
+   "after": {
+    "fr1": 1.793741438123913
+   },
+   "n_after": 1
+  },
+  {
    "cid": "dtr4",
    "other": "ext",
    "before": {
@@ -2653,6 +2684,18 @@
     "fr3": 2.9543950173162656
    },
    "n_after": 6
+  },
+  {
+   "cid": "yaw4",
+   "other": "e1h",
+   "before": {
+    "fr1": -3.160612689124214
+   },
+   "n_before": 1,
+   "after": {
+    "fr1": 0.733625835842556
+   },
+   "n_after": 1
   },
   {
    "cid": "dtr4",
@@ -2723,6 +2766,18 @@
    "n_after": 6
   },
   {
+   "cid": "yaw4",
+   "other": "frozen",
+   "before": {
+    "fr1": 0.2386360963185652
+   },
+   "n_before": 1,
+   "after": {
+    "fr1": 1.319740030500622
+   },
+   "n_after": 1
+  },
+  {
    "cid": "dtr4",
    "other": "frozen",
    "before": {
@@ -2741,8 +2796,8 @@
    "n": 629
   },
   "TTO (all val views, 300 steps)": {
-   "median_s": 170.95,
-   "n": 126
+   "median_s": 170.8,
+   "n": 127
   },
   "back end (b3)": {
    "median_s": 0.0,
@@ -2926,7 +2981,7 @@
   }
  },
  "rule": "FROZEN_RULES_v4_pose.md 23.6-23.8, 23.12 (validation; interim until every sub-phase is scored)",
- "written": "2026-12-27T00:30:35",
+ "written": "2026-12-27T05:40:29",
  "metrics": {
   "clean|frozen|fr1|4": {
    "run": "fr1_clean_k4_frozen",
