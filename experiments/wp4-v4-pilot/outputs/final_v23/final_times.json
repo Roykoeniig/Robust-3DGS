@@ -1,0 +1,54 @@
+{
+ "what": "wall times on an idle machine, one step at a time (scripts/final_times.py)",
+ "seed": 4,
+ "seconds": {
+  "match": {
+   "fr1": 10.52,
+   "fr3": 9.36
+  },
+  "loop match": {
+   "fr1": 50.19,
+   "fr3": 38.91
+  },
+  "solve clean one core": {
+   "fr1": 293.94,
+   "fr3": 143.52
+  },
+  "solve rot5 one core": {
+   "fr1": 294.08,
+   "fr3": 152.44
+  },
+  "solve yaw5 one core": {
+   "fr1": 316.97,
+   "fr3": 160.08
+  },
+  "solve clean all cores": {
+   "fr1": 278.63,
+   "fr3": 152.59
+  },
+  "solve rot5 all cores": {
+   "fr1": 288.68,
+   "fr3": 151.44
+  },
+  "solve yaw5 all cores": {
+   "fr1": 330.11,
+   "fr3": 166.06
+  },
+  "epipolar matches": {
+   "fr1": 10.6,
+   "fr3": 10.1
+  },
+  "training frozen": {
+   "fr1": 531.9,
+   "fr3": 574.5
+  },
+  "training nf": {
+   "fr1": 562.1,
+   "fr3": 635.0
+  },
+  "training nf_depth_e": {
+   "fr1": 685.9,
+   "fr3": 677.6
+  }
+ }
+}
