@@ -1,0 +1,13 @@
+step,desk,office
+match,10.52,9.36
+loop match,50.19,38.91
+solve clean one core,293.94,143.52
+solve rot5 one core,294.08,152.44
+solve yaw5 one core,316.97,160.08
+solve clean all cores,278.63,152.59
+solve rot5 all cores,288.68,151.44
+solve yaw5 all cores,330.11,166.06
+epipolar matches,10.6,10.1
+training frozen,531.9,574.5
+training nf,562.1,635.0
+training nf_depth_e,685.9,677.6

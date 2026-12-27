@@ -27,7 +27,8 @@ English documents are authoritative; the Chinese pages of the technical site are
 | read everything in a browser (EN / ZH) | [`sites/technical-site/index.html`](sites/technical-site/index.html) (open the file directly) |
 | get the short, plain-language story | [`sites/report-site/index.html`](sites/report-site/index.html) |
 | follow WP4's first three rounds as one story (Chinese) | [`sites/wp4-report-site/index.html`](sites/wp4-report-site/index.html) |
-| see the current WP4 results (final experiment, still running) | [`final_v23.md`](experiments/wp4-v4-pilot/outputs/final_v23/final_v23.md), with the records of every run beside it |
+| **get the final WP4 numbers of the report** (tables, CSV files, figures, wall times; Chinese) | [`wp4_final_results/`](wp4_final_results/README.md) |
+| see the full WP4 tables (the appendix experiments still run) | [`final_v23.md`](experiments/wp4-v4-pilot/outputs/final_v23/final_v23.md) (validation), [`final_v23_test.md`](experiments/wp4-v4-pilot/outputs/final_v23/final_v23_test.md) (test), with the records of every run beside them |
 | see or redraw the figures of the WP4 report section | [`report_wp4/`](report_wp4/README.md) |
 | read one experiment | its `README.md` and `docs/results.md` (table below) |
 | re-check numbers without a GPU | [Reproducing without a GPU](#reproducing-without-a-gpu) |
@@ -46,7 +47,7 @@ English documents are authoritative; the Chinese pages of the technical site are
 | [`experiments/wp4-correction`](experiments/wp4-correction/README.md) | WP4 round 1: does one lightweight correction reduce the WP2 losses, without side effects, and at what cost? | WP2 v2 env + WP4 code bundle | 240 |
 | [`experiments/wp4-v2-pose`](experiments/wp4-v2-pose/README.md) | WP4 round 2: where does round 1's image gain come from, and does a better pose refinement (separate rotation / translation learning rates, epipolar loss) help mapping? | WP2 v2 env + WP4 v2 code bundle | 116 trainings + 56 re-scores |
 | [`experiments/wp4-v3-direct`](experiments/wp4-v3-direct/README.md) | WP4 round 3: rendered at the given test pose with no alignment, is geometric correction before mapping (`Robust`) better than photometric joint optimisation? | WP2 v2 env + WP4 v3 code bundle | 84 + 48 trainings, 72 re-scored models |
-| [`experiments/wp4-v4-pilot`](experiments/wp4-v4-pilot/README.md) | WP4 round 4: a jitter test, a component-aware pose graph prior, drift correction with loop closures and a rendered exposure prediction. The final experiment (3 seeds, levels L3 to L5, isolated and combined degradations, ORB-SLAM3 as the external comparison, Method A variants with depth and epipolar losses) has been running since 2026-12-22; since 2026-12-25 the drift correction no longer knows the form of the drift, 71 runs are trained again; overview in `FINAL_EXPERIMENT_OVERVIEW.md` (Chinese) | WP4 v4 code bundles | pilot runs (seeds k3 to k5); final experiment about 880 to 900 trainings, 294 scored by 2026-12-24: Frozen and Method B at the strongest levels, ORB-SLAM3, Method A without and with the depth and epipolar losses, and fixed poses with the depth loss |
+| [`experiments/wp4-v4-pilot`](experiments/wp4-v4-pilot/README.md) | WP4 round 4: a jitter test, a component-aware pose graph prior, drift correction with loop closures and a rendered exposure prediction. The final experiment (3 seeds, levels L3 to L5, isolated and combined degradations, ORB-SLAM3 as the external comparison, Method A variants with depth and epipolar losses) has been running since 2026-12-22; since 2026-12-25 the drift correction no longer knows the form of the drift. The runs of the main text are trained and scored on both splits (2026-12-27, numbers in [`wp4_final_results/`](wp4_final_results/README.md)); the appendix still runs; overview in `FINAL_EXPERIMENT_OVERVIEW.md` (Chinese) | WP4 v4 code bundles | pilot runs (seeds k3 to k5); final experiment about 880 to 900 trainings; main text complete |
 
 ## Results at a glance
 
@@ -143,6 +144,7 @@ Limits and caveats of each result are in the experiment's `docs/results.md` and 
 pub-vamr/
 ├── README.md, README.zh.md
 ├── experiments/<name>/          one folder per sub-experiment (layout below)
+├── wp4_final_results/           final WP4 numbers of the report: tables, CSV files, figures, wall times
 ├── report_wp4/                  figures of the WP4 report section, their scripts and the renderings they show
 ├── reports/, research_notes/    literature studies behind the decisions of WP4 round 4, and their notes (Chinese)
 └── sites/

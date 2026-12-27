@@ -1,11 +1,9 @@
 # wp4-v4-pilot：WP4 第四轮（位姿和曝光的修正）
 
-**现状（2026-12-26 凌晨）**：完整实验在跑。最强档的单独条件（1a）、外部对照和 Method A 的各种配置（1b，步长变体除外）、组合条件和曝光的对照（1c）都已训练并打分；L3、L4 的 Frozen 训完，B 还剩几次。
-12-25 晚上用户定了两件事：
-- **新的 Method B 用第六版**：不再事先告诉它漂移长什么样（规则 23.40）。没有漂移的输入上新旧 B 的位姿逐位相同，只有带漂移的 71 次要重训，约 8.6 小时，排在队列最前面。
-- **ORB-SLAM3 换成中立的摆放**（规则 23.41）：不用重训。
-
-所以下面各表里，**带漂移的行还是旧 B 的数**，重训打分后再换。全部训练预计 12 月 29 日结束，测试集最后只评一次。队列由无人值守的编排（`code/run_final_orchestrator.sh`）管理；`code/queue_state.sh` 看它现在到哪了。
+**现状（2026-12-27）**：Method B 已定稿（第六版，配置 `b6`）。正文的训练、验证集和测试集打分、空闲机器上的耗时都已完成，没有失败。
+**正文的最终数字在 [`wp4_final_results/`](../../wp4_final_results/README.md)**；判定见 [`MAIN_TEXT_VERDICTS.md`](MAIN_TEXT_VERDICTS.md)（写于测试集打分之前），测试集对照见 [`MAIN_TEXT_TEST_SCORES.md`](MAIN_TEXT_TEST_SCORES.md)。
+附录的实验还在跑，预计 12 月 29 日中午左右结束，之后给附录的测试集打分。队列由无人值守的编排（`code/run_final_orchestrator.sh`）管理；`code/queue_state.sh` 看它现在到哪了。
+**下面各表是中期记录**：带漂移的行是旧 B 的数，ORB-SLAM3 用的是原来的摆放，引用数字请用上面的文件夹。
 **结果和数据**：结果表是 [`outputs/final_v23/final_v23.md`](outputs/final_v23/final_v23.md)，每个 run 的分数、位姿、设置和检查记录在同一个文件夹
 （[说明](outputs/final_v23/README.md)）；`python code/checks/check_collected_v23.py` 不用 GPU 就能从这些记录把整张表重新算一遍。报告里的图、画图脚本和用到的渲染在
 [`report_wp4/`](../../report_wp4/README.md)。
@@ -26,7 +24,7 @@
 - 代码：[`scripts/real_errors_v6.py`](scripts/real_errors_v6.py)、[`scripts/drift_law.py`](scripts/drift_law.py)，训练用的代码包是 `wp4v4p_bundle_20261226t`（配置 `b6`）。
 - **旧 B**（配置 `e1h`，代码包 `wp4v4p_bundle_20261223s`）只在漂移上不同：没有抖动时用回环拟合"每米固定偏多少"（C1g），等于事先知道 WP2 朝向漂移的长相；有抖动时不修漂移。它训好的漂移格子进附录，作为知道漂移形式时的上限。
 
-**完整实验 1a 的中期结果**（验证集；带曝光增益的配置用渲染测光 P，按规则 23.19 修正后；k4、k5、k6 三个种子的中位数，
+**完整实验 1a 的中期结果**（旧记录，最终数字见 [`wp4_final_results/`](../../wp4_final_results/README.md)；验证集；带曝光增益的配置用渲染测光 P，按规则 23.19 修正后；k4、k5、k6 三个种子的中位数，
 fr1 / fr3，单位 dB；完整表 [`outputs/final_v23/final_v23.md`](outputs/final_v23/final_v23.md)）：
 
 | 条件 | Frozen 比 Clean 低 | B 比 Frozen 高 | B 离 Clean 还差 | 判定（23.7） |

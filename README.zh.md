@@ -21,7 +21,8 @@ Splatting（3DGS）在 RGB-D 序列上对移动感知误差的反应（相机位
 | 在浏览器里看全部内容（中英双语） | [`sites/technical-site/index.html`](sites/technical-site/index.html)（直接双击打开） |
 | 看简短、通俗的介绍 | [`sites/report-site/index.html`](sites/report-site/index.html) |
 | 把 WP4 前三轮当成一个故事来看 | [`sites/wp4-report-site/index.html`](sites/wp4-report-site/index.html) |
-| 看 WP4 现在的结果（完整实验，还在跑） | [`final_v23.md`](experiments/wp4-v4-pilot/outputs/final_v23/final_v23.md)，每个 run 的记录在[同一个文件夹](experiments/wp4-v4-pilot/outputs/final_v23/README.md) |
+| **拿 WP4 正文的最终数字**（表、CSV、图、耗时） | [`wp4_final_results/`](wp4_final_results/README.md) |
+| 看 WP4 的完整结果表（附录的实验还在跑） | [`final_v23.md`](experiments/wp4-v4-pilot/outputs/final_v23/final_v23.md)（验证集）、[`final_v23_test.md`](experiments/wp4-v4-pilot/outputs/final_v23/final_v23_test.md)（测试集），每个 run 的记录在[同一个文件夹](experiments/wp4-v4-pilot/outputs/final_v23/README.md) |
 | 看或重画报告 WP4 一节的图 | [`report_wp4/`](report_wp4/README.md) |
 | 看某一个实验 | 它的 `README.md` 和 `docs/results.md`（见下表） |
 | 不用 GPU 复核数字 | 英文 README 的 [Reproducing without a GPU](README.md#reproducing-without-a-gpu) |
@@ -40,7 +41,7 @@ Splatting（3DGS）在 RGB-D 序列上对移动感知误差的反应（相机位
 | [`experiments/wp4-correction`](experiments/wp4-correction/README.md) | WP4 第一轮：一种轻量校正能否减小 WP2 的损失、有没有副作用、代价多大 | WP2 v2 环境 + WP4 代码包 | 240 |
 | [`experiments/wp4-v2-pose`](experiments/wp4-v2-pose/README.md) | WP4 第二轮：第一轮的图像增益从哪来；更好的位姿优化（旋转/平移分开的学习率、极线损失）对建图有没有用 | WP2 v2 环境 + WP4 v2 代码包 | 116 次训练 + 56 次重新打分 |
 | [`experiments/wp4-v3-direct`](experiments/wp4-v3-direct/README.md) | WP4 第三轮：在给定测试位姿上直接渲染、不做对齐时，建图前的几何纠偏（`Robust`）是否好于光度联合优化 | WP2 v2 环境 + WP4 v3 代码包 | 84 + 48 次训练，72 个模型重新打分 |
-| [`experiments/wp4-v4-pilot`](experiments/wp4-v4-pilot/README.md) | WP4 第四轮：抖动判断、按分量的位姿图先验、用回环修漂移、渲染测光预测曝光。方法已定；完整实验（3 个种子、L3 到 L5、单独和组合退化，外部对照用 ORB-SLAM3，Method A 加深度和对极损失的变体）2026-12-22 开始运行，一览见 `FINAL_EXPERIMENT_OVERVIEW.md` | WP4 v4 代码包 | 试点（种子 k3 到 k5）；完整实验约 880 到 900 次训练，到 2026-12-23 已打分 246 个：最强档的 Frozen 和 Method B、ORB-SLAM3、Method A（不加和加深度、对极损失） |
+| [`experiments/wp4-v4-pilot`](experiments/wp4-v4-pilot/README.md) | WP4 第四轮：抖动判断、按分量的位姿图先验、用回环修漂移、渲染测光预测曝光。方法已定；完整实验（3 个种子、L3 到 L5、单独和组合退化，外部对照用 ORB-SLAM3，Method A 加深度和对极损失的变体）2026-12-22 开始运行，一览见 `FINAL_EXPERIMENT_OVERVIEW.md` | WP4 v4 代码包 | 试点（种子 k3 到 k5）；完整实验约 880 到 900 次训练；正文部分 2026-12-27 全部训完并在两个集上打完分，数字在 [`wp4_final_results/`](wp4_final_results/README.md)，附录还在跑 |
 
 主要数字和每个结果的局限见英文 README 的 [Results at a glance](README.md#results-at-a-glance) 和各实验的 `docs/results.md`、`docs/discussion.md`。
 
@@ -50,6 +51,7 @@ Splatting（3DGS）在 RGB-D 序列上对移动感知误差的反应（相机位
 pub-vamr/
 ├── README.md, README.zh.md
 ├── experiments/<name>/          每个子实验一个文件夹
+├── wp4_final_results/           WP4 正文的最终数字：表、CSV、图、耗时
 ├── report_wp4/                  报告 WP4 一节的图、画图脚本和图里用到的渲染
 ├── reports/、research_notes/    WP4 第四轮各个决定背后的文献调研和笔记
 └── sites/
