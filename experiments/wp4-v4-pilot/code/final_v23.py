@@ -123,6 +123,8 @@ def plan_rows(sub: str):
         return [("show4", m) for m in b_pair("show4")]
     if sub == "4":                              # 23.17: Method A's 2 x 2 on H at L3 / L4 jitter, at the very end
         return [(c, m) for c in SP.A_L34 for m in SP.A_L34_CONFIGS]
+    if sub == "5":                              # 23.45: scale drift, Frozen and Method B
+        return [(c, m) for c in SP.SCALE for m in ("frozen", "b6")]
     if sub == "traj":                           # 23.3: CPU-only part of the staggered 3 x 3; prep only, never queued
         return [(c, m) for c in SP.TRAJ_ONLY for m in ("e1h", "b6")]
     raise SystemExit("unknown sub-phase %r" % sub)
@@ -721,7 +723,7 @@ def cmd_train(rows) -> None:
 
 
 def cmd_status() -> None:
-    subs = ["1a", "1b", "1c", "1d", "2", "2x", "3", "4"]
+    subs = ["1a", "1b", "1c", "1d", "2", "2x", "3", "4", "5"]
     for sub in subs:
         n = {}
         for _, k, s, cid, m in all_rows([sub], SP.SEEDS):

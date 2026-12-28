@@ -220,9 +220,9 @@ def run_checks(cdir, R, rep):
         for x in drift_geo:
             if x == "drift_yaw":
                 R.set("P02", np.array_equal(CD[0], C0[0]), invariant="v4p combo, drift part: first centre unchanged")
-            elif x == "drift_trans":
+            elif x in ("drift_trans", "drift_scale"):                               # drift_scale: section 23.45
                 R.set("P02", np.array_equal(CD[0], C0[0]) and (len(drift_geo) > 1 or np.array_equal(RD, R0)),
-                      invariant="v4p combo, drift_trans part: first centre (and rotations) unchanged")
+                      invariant="v4p combo, %s part: first centre (and rotations) unchanged" % x)
     elif mixed:
         # WP4 v3 (DECISIONS K5, deviation DV1): for the Mixed pair the two single-kind invariants cannot both hold; they
         # are replaced by the joint invariant: rotations of c2w_input bitwise = the rot-only chain's (same scene, level,

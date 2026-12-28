@@ -18,11 +18,13 @@ SEEDS = (4, 5, 6)
 # follow-up (23.18).
 LV = {"fr1": {"rot": {3: 0.439, 4: 1.8, 5: 7.34}, "trans": {3: 0.406, 4: 1.74, 5: 7.46},
               "yaw": {3: 0.0398, 4: 0.165, 5: 0.683}, "dtr": {3: 0.461, 4: 1.98, 5: 8.37},
+              "dsc": {3: 0.366, 4: 1.62, 5: 7.21},                                  # 23.45
               "exp": {3: 0.129, 4: 0.406, 5: 1.27}, "blur": {3: 0.00438, 4: 0.00851, 6: 0.032}},
       "fr3": {"rot": {3: 0.241, 4: 1.04, 5: 4.44}, "trans": {3: 0.683, 4: 2.93, 5: 12.6},
               "yaw": {3: 0.0237, 4: 0.0981, 5: 0.406}, "dtr": {3: 0.762, 4: 3.25, 5: 13.6},
+              "dsc": {3: 0.259, 4: 1.15, 5: 5.10},                                  # 23.45
               "exp": {3: 0.105, 4: 0.354, 5: 1.19}, "blur": {3: 0.00486, 4: 0.00913, 6: 0.0321}}}
-KIND = {"rot": "pose_rot", "trans": "pose_trans", "yaw": "drift_yaw", "dtr": "drift_trans", "exp": "exposure",
+KIND = {"rot": "pose_rot", "trans": "pose_trans", "yaw": "drift_yaw", "dtr": "drift_trans", "dsc": "drift_scale", "exp": "exposure",
         "blur": "blur"}
 # WP2 naming (v2_common: STACK_ORDER, UNIT, RANDOM_KINDS)
 STACK_ORDER = ("stride", "blur", "exposure", "noise", "pose_rot", "pose_trans", "drift_scale", "drift_yaw", "drift_trans")
@@ -41,6 +43,9 @@ PHASES = {
 TRAJ_ONLY = ["rot3+trans4", "rot4+trans3", "rot4+trans5", "rot5+trans4"]   # 23.3: CPU-only part of the staggered 3 x 3
 ALL33 = PHASES["1a"] + PHASES["1c"] + PHASES["2"] + PHASES["3"]
 assert len(ALL33) == 33 and len(set(ALL33)) == 33
+# 23.45 (2026-12-28, user): scale drift, the same cells as translation drift; added after the main text was scored on the
+# test split, Method B unchanged, reported separately (never part of the 33 conditions above)
+SCALE = ["dsc3", "dsc4", "dsc5", "mix3+dsc3", "mix4+dsc4", "mix5+dsc5"]
 # 23.4 configuration sets (condition ids)
 L5_JITTER = ["rot5", "trans5", "mix5"]
 A_SET = ["clean"] + L5_JITTER                                   # A, A+D, Frozen+D, Robust
@@ -77,6 +82,7 @@ STAGES = {
     "show": [("3", ["frozen", "b6"])],
     "a_variants": [("4", ["nf_depth_e", "nf_depth", "nf_e"])],
     "schedules": [("1b", ["nfL_depth_e", "nfS_depth_e", "nfD_depth_e"])],
+    "scale": [("5", ["frozen", "b6"])],                             # 23.45, scale drift
     "robust_plain": [("1c", ["robust_plain"])],                     # not used in the report
 }
 # 23.7 item 6: the four L5 combinations of the no-amplification test (combination, pose-only, photometric-only);
@@ -115,7 +121,7 @@ def has_jitter(cid: str) -> bool:
 
 
 def has_drift(cid: str) -> bool:
-    return any(c[0] in ("drift_yaw", "drift_trans") for c in comps("fr1", cid))
+    return any(c[0] in ("drift_yaw", "drift_trans", "drift_scale") for c in comps("fr1", cid))
 
 
 def is_random(scene: str, cid: str) -> bool:

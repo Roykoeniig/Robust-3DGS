@@ -50,7 +50,7 @@ EXPOP = FV.FINAL / "expoP"
 EXPOP_TEST = FV.FINAL / "expoP_test"         # 23.2: test views, written once at the very end
 EXPOP_V1 = FV.FINAL / "expoP_v1_input_poses"  # 23.19: P metered at the input poses X (before the fix), kept for the record
 TABLES = FV.FINAL / "tables"
-ALL_SUBS = ["1a", "1b", "1c", "1d", "2", "2x", "3", "4"]
+ALL_SUBS = ["1a", "1b", "1c", "1d", "2", "2x", "3", "4", "5"]
 MAIN_STAGES = ["robust", "combined", "exposure", "levels", "b6_strong", "b6_levels", "followup", "a_levels"]   # 23.44: main text
 
 
@@ -524,7 +524,7 @@ def cmd_table(subs, split: str = "val") -> None:
                                  "verdict": v1["verdict"], "k6_confirms": v1.get("k6_confirms")}
         comps.append(r)
 
-    for cid in SP.ALL33 + [r[0] for r in FV.noamp_rows()]:                 # 23.18: follow-up cells per level
+    for cid in SP.ALL33 + SP.SCALE + [r[0] for r in FV.noamp_rows()]:                 # 23.18: follow-up cells per level
         add("1 B vs Frozen", cid, (cid, B), (cid, "frozen"))
     for cid in [c for c in SP.PHASES["1a"] + SP.PHASES["1c"] if SP.has_drift(c)]:       # 23.42: what knowing the form of the drift would give
         add("1 form of the drift known (report, 23.42)", "%s: form known - Frozen" % cid, (cid, OLD), (cid, "frozen"), rule=False)

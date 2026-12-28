@@ -51,7 +51,8 @@ JOINT_PAIRS_ALL_SCENES = (("pose_rot", "pose_trans"),)
 # STACK_ORDER; geometric kinds are applied in GEOM_APPLY_ORDER: drift on the clean trajectory first, jitter on top (drift
 # accumulates over path length, which jitter applied first would inflate).  pose_rot only changes rotations and
 # pose_trans only centres, so their relative order (unchanged) does not matter and every earlier condition is unchanged.
-V4P_COMBO_KINDS = ("blur", "exposure", "pose_rot", "pose_trans", "drift_yaw", "drift_trans")
+V4P_COMBO_KINDS = ("blur", "exposure", "pose_rot", "pose_trans", "drift_yaw", "drift_trans",
+                   "drift_scale")                                     # drift_scale: section 23.45
 V4P_MAX_COMPS = 5
 V4P_GROUP = "v4p"
 GEOM_APPLY_ORDER = ("drift_scale", "drift_yaw", "drift_trans", "pose_rot", "pose_trans")
