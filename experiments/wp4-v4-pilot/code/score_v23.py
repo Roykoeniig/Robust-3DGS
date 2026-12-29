@@ -581,6 +581,8 @@ def cmd_table(subs, split: str = "val") -> None:
         out = []
         for p in sorted(FV.CELLCHK.glob("*_%s.json" % mode)):
             r = FV.rj(p)
+            if r["cid"] in SP.SCALE:                           # 23.45: reported separately, not in these counts
+                continue
             cs = SP.comps("fr1", r["cid"])
             inj = {"rot": any(c[0] == "pose_rot" for c in cs), "trans": any(c[0] == "pose_trans" for c in cs)}
             row = {"cell": r["cell"], "cid": r["cid"], "k": r["k"], "injected": inj, "ratio_rot": r["ratio_rot"],
