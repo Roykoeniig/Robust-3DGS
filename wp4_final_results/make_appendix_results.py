@@ -37,13 +37,14 @@ def main():
     tto = table(["条件", "Method B 减", "优化前", "优化后"], [[name(c), {**CFG, "ext": "ORB-SLAM3（规则 23.5 的摆放）"}[m], *(two(lambda s: r[w][s], sig) for w in ("before", "after"))] for (c, m), r in t.items() if r["n_after"] == 6 and (c, m) != ("clean", "frozen")])
     lost = lambda c, m, s: med([get("test", "clean", "frozen", s, k)["psnr"] - get("test", c, m, s, k)["psnr"] for k in SEEDS])
     scale = table(["条件", "B 减 Frozen，验证集", "B 减 Frozen，测试集", "Frozen 比 Clean 低，测试集", "Method B 比 Clean 低，测试集"], [[name(c), *both(c, "b6", "frozen"), *(two(lambda s: lost(c, m, s)) for m in ("frozen", "b6"))] for c in SCALE])
+    spose = table(["条件", "输入（Frozen）", "Method B"], [[name(c), *("%s、%s" % tuple(two(lambda s: value("val", c, m, s, x), num) for x in ("centre_rmse_cm", "rot_rms_deg")) for m in ("frozen", "b6"))] for c in SCALE])
     show = table(H2, [[SHOW, *both("show4", "b6", "frozen")]])
     abl = [[("%s，%s" % (t, name(c))), *both(c, a, b)] for t, a, b, cs in (
         ("曝光增益（B 减不带增益的 B）", "b6", "e1s_plain", strong + ["exp5"]), ("曝光增益（Robust 减不带增益的）", "robust", "robust_plain", strong), ("B 减 Robust", "b6", "robust", strong),
         ("B 减早期的抖动修正（B3）", "b6", "b3", ["rot3", "rot4", "rot5"]), ("修完抖动再修一次漂移，减 B", "e1hqs", "b6", ["rot5", "trans5", "mix5", "mix5+exp5", "mix5+blur6", "rot5+trans3", "rot3+trans5"]),
         ("B 减事先知道漂移形式的版本", "b6", "e1h", ["yaw4", "yaw5", "dtr4", "dtr5", "mix5+yaw5", "mix5+dtr5", "yaw5+exp5", "yaw5+blur6"])) for c in cs]
     doc = (HERE / "APPENDIX.template.md").read_text(encoding="utf-8")
-    for a, b in {"AB": ab, "STEP": step, "POSES": poses, "LOSS": loss, "TTO": tto, "SCALE": scale, "SHOW": show, "ABL": table(["比较", "验证集", "测试集"], abl)}.items():
+    for a, b in {"AB": ab, "STEP": step, "POSES": poses, "LOSS": loss, "TTO": tto, "SCALE": scale, "SPOSE": spose, "SHOW": show, "ABL": table(["比较", "验证集", "测试集"], abl)}.items():
         assert "{{%s}}" % a in doc; doc = doc.replace("{{%s}}" % a, b)
     (HERE / "APPENDIX.md").write_text(doc, encoding="utf-8", newline="\n")
     print(doc)
