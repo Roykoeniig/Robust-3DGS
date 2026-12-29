@@ -7,7 +7,9 @@
 
 ## 0. 正在运行（新会话先看这里；2026-12-22 03:00 更新，之后多次补充）
 
-**12-27 06:00 补充（最新）**：正文的测试集 05:40 打完，没有失败；ORB-SLAM3 加权摆放的测试分数也渲染好了。对照见 [`MAIN_TEXT_TEST_SCORES.md`](MAIN_TEXT_TEST_SCORES.md)，判定不改。结果图已重画（Method A 的 L3、L4 是实线）。编排 v8 自动重启，在跑附录：TTO → `ablation` → `show` → `a_variants` → `schedules` → `robust_plain`；全部训完后手动执行 `score_v23.sh wp4v4p_bundle_20261226t test --final`（只会打还没打过的）。从现在起 Method B、门槛、标定、正文配置都不能改。
+**12-29 15:40 补充（最新）**：所有训练和打分都做完了，没有失败，电脑上没有 WP4 的程序在跑。附录的测试集 15:23 打完；附录的数在 [`wp4_final_results/APPENDIX.md`](../../wp4_final_results/APPENDIX.md)，逐项见 `EXPERIMENTS.md` 最后几行。Method B、门槛、标定、判定都不能再改。没有做的：`outputs/final_v23/runs/` 的逐次记录停在 12-25（要更新就运行 `code/collect_final_v23.py`）；尺度漂移没有 ORB-SLAM3 对照；报告等用户说了再改。
+
+**12-27 06:00 补充**：正文的测试集 05:40 打完，没有失败；ORB-SLAM3 加权摆放的测试分数也渲染好了。对照见 [`MAIN_TEXT_TEST_SCORES.md`](MAIN_TEXT_TEST_SCORES.md)，判定不改。结果图已重画（Method A 的 L3、L4 是实线）。编排 v8 自动重启，在跑附录：TTO → `ablation` → `show` → `a_variants` → `schedules` → `robust_plain`；全部训完后手动执行 `score_v23.sh wp4v4p_bundle_20261226t test --final`（只会打还没打过的）。从现在起 Method B、门槛、标定、正文配置都不能改。
 
 **12-27 02:30 补充**：耗时量完（`outputs/final_v23/final_times.json`）。desk / office，秒：匹配合计 61 / 48，Method B 解算 294 到 317 / 144 到 160，训练 Frozen 532 / 575、Method A 562 / 635。gpu 部分第一次因为负载 4.4 没有启动，所以在两个 run 之间停下测试集打分，补量后接着打。正文的测试集打分在跑，日志 `main_test_run2.log`、`test_main_2.log`（WSL `~/wp4v4p/outputs/final_v23/`）；同一个脚本打完分会自动重新启动编排 v8。
 

@@ -2,7 +2,7 @@
 
 **现状（2026-12-27）**：Method B 已定稿（第六版，配置 `b6`）。正文的训练、验证集和测试集打分、空闲机器上的耗时都已完成，没有失败。
 **正文的最终数字在 [`wp4_final_results/`](../../wp4_final_results/README.md)**；判定见 [`MAIN_TEXT_VERDICTS.md`](MAIN_TEXT_VERDICTS.md)（写于测试集打分之前），测试集对照见 [`MAIN_TEXT_TEST_SCORES.md`](MAIN_TEXT_TEST_SCORES.md)。
-附录的实验还在跑，预计 12 月 29 日中午左右结束，之后给附录的测试集打分。队列由无人值守的编排（`code/run_final_orchestrator.sh`）管理；`code/queue_state.sh` 看它现在到哪了。
+附录的训练、验证集和测试集打分也已全部完成（2026-12-29），数在 [`APPENDIX.md`](../../wp4_final_results/APPENDIX.md)。
 **下面各表是中期记录**：带漂移的行是旧 B 的数，ORB-SLAM3 用的是原来的摆放，引用数字请用上面的文件夹。
 **结果和数据**：结果表是 [`outputs/final_v23/final_v23.md`](outputs/final_v23/final_v23.md)，每个 run 的分数、位姿、设置和检查记录在同一个文件夹
 （[说明](outputs/final_v23/README.md)）；`python code/checks/check_collected_v23.py` 不用 GPU 就能从这些记录把整张表重新算一遍。报告里的图、画图脚本和用到的渲染在

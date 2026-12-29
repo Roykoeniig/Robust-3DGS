@@ -2,7 +2,7 @@
 
 写给组员：WP4 正文要用的最终数字、图和耗时都在这里，每个数都由 [`make_final_results.py`](make_final_results.py) 从实验记录算出，没有手抄。
 
-**状态（2026-12-27）**：正文的训练、验证集和测试集打分都已完成，没有失败，Method B 已定稿。附录的实验（消融、Method A 的变体、学习率安排等）还在跑，预计 12 月 29 日中午左右结束，这里没有收录。
+**状态（2026-12-29）**：正文和附录的训练、验证集和测试集打分都已完成，没有失败，Method B 已定稿。附录的数（消融、Method A 的变体和步长、尺度漂移等）在 [`APPENDIX.md`](APPENDIX.md)。
 
 ## 文件
 
@@ -10,6 +10,7 @@
 |---|---|
 | [`scores_median.csv`](scores_median.csv) | 每个条件、方法、场景的中位数（PSNR、SSIM、LPIPS、训练位姿误差、比 Frozen 高多少），验证集和测试集 |
 | [`scores_per_seed.csv`](scores_per_seed.csv) | 同上，每个种子一行 |
+| [`APPENDIX.md`](APPENDIX.md)、`appendix_scores_*.csv` | 附录的表和逐个 run 的分数 |
 | [`times_s.csv`](times_s.csv) | 空闲机器上的耗时（秒） |
 | [`wp4_results_compact.pdf`](wp4_results_compact.pdf)、[`wp4_examples_column.pdf`](wp4_examples_column.pdf) | 正文的两张图（另有 png；图里是验证集的数） |
 | [`MAIN_TEXT_VERDICTS.md`](../experiments/wp4-v4-pilot/MAIN_TEXT_VERDICTS.md) | 判定，写于测试集打分之前，以验证集为准 |
