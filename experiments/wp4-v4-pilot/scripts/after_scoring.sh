@@ -9,7 +9,7 @@
 set -uo pipefail
 B="${1:?usage: after_scoring.sh <bundle name>}"
 EXP="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-REP="$EXP/../../report_wp4"
+REP="$EXP/../../assets"
 F="$HOME/wp4v4p/outputs/final_v23"
 PY="$HOME/miniforge3/envs/r3dgs-sfw/bin/python"
 export PYTHONDONTWRITEBYTECODE=1

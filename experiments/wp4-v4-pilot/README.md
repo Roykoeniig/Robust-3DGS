@@ -1,12 +1,12 @@
 # wp4-v4-pilot：WP4 第四轮（位姿和曝光的修正）
 
 **现状（2026-12-27）**：Method B 已定稿（第六版，配置 `b6`）。正文的训练、验证集和测试集打分、空闲机器上的耗时都已完成，没有失败。
-**正文的最终数字在 [`wp4_final_results/`](../../wp4_final_results/README.md)**；判定见 [`MAIN_TEXT_VERDICTS.md`](MAIN_TEXT_VERDICTS.md)（写于测试集打分之前），测试集对照见 [`MAIN_TEXT_TEST_SCORES.md`](MAIN_TEXT_TEST_SCORES.md)。
-附录的训练、验证集和测试集打分也已全部完成（2026-12-29），数在 [`APPENDIX.md`](../../wp4_final_results/APPENDIX.md)。
+**正文的最终数字在 [`results/`](../../results/README.md)**；判定见 [`MAIN_TEXT_VERDICTS.md`](MAIN_TEXT_VERDICTS.md)（写于测试集打分之前），测试集对照见 [`MAIN_TEXT_TEST_SCORES.md`](MAIN_TEXT_TEST_SCORES.md)。
+附录的训练、验证集和测试集打分也已全部完成（2026-12-29），数在 [`APPENDIX.md`](../../results/APPENDIX.md)。
 **下面各表是中期记录**：带漂移的行是旧 B 的数，ORB-SLAM3 用的是原来的摆放，引用数字请用上面的文件夹。
-**结果和数据**：结果表是 [`outputs/final_v23/final_v23.md`](outputs/final_v23/final_v23.md)，每个 run 的分数、位姿、设置和检查记录在同一个文件夹
-（[说明](outputs/final_v23/README.md)）；`python code/checks/check_collected_v23.py` 不用 GPU 就能从这些记录把整张表重新算一遍。报告里的图、画图脚本和用到的渲染在
-[`report_wp4/`](../../report_wp4/README.md)。
+**结果和数据**：结果表是 [`outputs/final_v23/final_v23.md`](outputs/final_v23/final_v23.md)，已归档的逐帧分数、位姿、设置和检查记录在同一个文件夹
+（[说明](outputs/final_v23/README.md)）；从仓库根目录执行 `python scripts/verify_results.py --views` 可复核 452 次运行。另有 569 次运行缺少逐帧记录。报告里的图、画图脚本和用到的渲染在
+[`assets/`](../../assets/README.md)。
 设计一览见 [`FINAL_EXPERIMENT_OVERVIEW.md`](FINAL_EXPERIMENT_OVERVIEW.md)。接手先读 [`HANDOFF.md`](HANDOFF.md) 第 0 节；
 方法的实现说明见 [`README_METHODS.md`](README_METHODS.md)；规则和每一步的结果见
 [`FROZEN_RULES_v4_pose.md`](FROZEN_RULES_v4_pose.md) 和 [`EXPERIMENTS.md`](EXPERIMENTS.md)。
@@ -24,7 +24,7 @@
 - 代码：[`scripts/real_errors_v6.py`](scripts/real_errors_v6.py)、[`scripts/drift_law.py`](scripts/drift_law.py)，训练用的代码包是 `wp4v4p_bundle_20261226t`（配置 `b6`）。
 - **旧 B**（配置 `e1h`，代码包 `wp4v4p_bundle_20261223s`）只在漂移上不同：没有抖动时用回环拟合"每米固定偏多少"（C1g），等于事先知道 WP2 朝向漂移的长相；有抖动时不修漂移。它训好的漂移格子进附录，作为知道漂移形式时的上限。
 
-**完整实验 1a 的中期结果**（旧记录，最终数字见 [`wp4_final_results/`](../../wp4_final_results/README.md)；验证集；带曝光增益的配置用渲染测光 P，按规则 23.19 修正后；k4、k5、k6 三个种子的中位数，
+**完整实验 1a 的中期结果**（旧记录，最终数字见 [`results/`](../../results/README.md)；验证集；带曝光增益的配置用渲染测光 P，按规则 23.19 修正后；k4、k5、k6 三个种子的中位数，
 fr1 / fr3，单位 dB；完整表 [`outputs/final_v23/final_v23.md`](outputs/final_v23/final_v23.md)）：
 
 | 条件 | Frozen 比 Clean 低 | B 比 Frozen 高 | B 离 Clean 还差 | 判定（23.7） |

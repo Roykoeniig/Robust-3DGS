@@ -1,0 +1,64 @@
+# WP4 v3 methods (wp4-v3-direct/refine-logs/DECISIONS.md N6, K14, N12, N13; EXPERIMENT_PLAN §2.2).
+# Every method: robust-splatfacto, 30000 steps, seeds k (--machine.seed k, train-cameras-sampling-seed k), stock Gaussian
+# settings, the package's sparse_pc.ply, evaluation during training disabled (D10), camera exports 0/1/5/10/30/100 % (N11).
+# flags = robust3dgs.methods.cli flags (validated by cli.resolve_flags):
+#   frozen = round-1 exp_linear (B/configs/wp2/methods.yaml): exposure linear, lr 5e-3 -> 5e-4, reg 1.0; no pose optimisation
+#   nf     = v2 H exactly (B/configs/wp4v2/methods.yaml): split SO3xR3 groups, lr 1e-3 -> 5e-7 (warm-up 1000), exposure as frozen
+# input  = package kinds the method accepts (robust3dgs.v3.package): N (X), C (X^C, N13), Y (solved trajectory)
+# solve  = the P-solve mode a Y package must come from; cloud = poses the package's sparse_pc.ply was built from
+# lock_first_frame = N12 (cl only)
+methods:
+  frozen:        {flags: {exposure: linear, exposure_reg: 1.0}, input: [N], cloud: X}
+  nf:            {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-3, exposure: linear, exposure_reg: 1.0}, input: [N], cloud: X}
+  robust:        {flags: {exposure: linear, exposure_reg: 1.0}, input: [Y], solve: robust, cloud: Y}
+  robust_origpc: {flags: {exposure: linear, exposure_reg: 1.0}, input: [Y], solve: robust, cloud: X}
+  robust_nf:     {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-3, exposure: linear, exposure_reg: 1.0}, input: [Y], solve: robust, cloud: Y}
+  cf:            {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-3, exposure: linear, exposure_reg: 1.0}, input: [C, N], cloud: "X^C"}
+  cl:            {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-3, exposure: linear, exposure_reg: 1.0}, input: [C, N], cloud: "X^C", lock_first_frame: true}
+  robust_ks:     {flags: {exposure: linear, exposure_reg: 1.0}, input: [Y], solve: robust_ks, cloud: Y}
+  # Round-4 pilot (FROZEN_RULES_v4_pose.md section 9).  plain = no exposure model (WP2's fixed arm in robust-splatfacto);
+  # the mapping of every pose method exists with the exposure of E* = Frozen (frozen, robust, b3, e1) and E* = plain
+  # (plain, robust_plain, b3_plain, e1_plain).  b3 / e1 = Y packages from the P-solve modes b3 / e1 (robust3dgs.v4p).
+  plain:         {flags: {}, input: [N], cloud: X}
+  robust_plain:  {flags: {}, input: [Y], solve: robust, cloud: Y}
+  b3:            {flags: {exposure: linear, exposure_reg: 1.0}, input: [Y], solve: b3, cloud: Y}
+  b3_plain:      {flags: {}, input: [Y], solve: b3, cloud: Y}
+  e1:            {flags: {exposure: linear, exposure_reg: 1.0}, input: [Y], solve: e1, cloud: Y}
+  e1_plain:      {flags: {}, input: [Y], solve: e1, cloud: Y}
+  # B3s (FROZEN_RULES_v4_pose.md section 16): Y packages from the P-solve mode b3s (B3 with the component-aware prior).
+  b3s_plain:     {flags: {}, input: [Y], solve: b3s, cloud: Y}
+  # B3h (section 17): B3 on rotation-only jitter, B3s on any other jitter.
+  b3h_plain:     {flags: {}, input: [Y], solve: b3h, cloud: Y}
+  # E1t (section 18.5): B3h's jitter branch, C1g (rotation and translation drift) without jitter.
+  e1t_plain:     {flags: {}, input: [Y], solve: e1t, cloud: Y}
+  # E1q (section 20): jitter branch first, then the drift check C1g on its output.
+  e1q_plain:     {flags: {}, input: [Y], solve: e1q, cloud: Y}
+  # E1s (section 21.2, the final method): B3s for every jitter, C1g without jitter.  The final experiment trains every
+  # configuration with the per-frame exposure gain (user 2026-12-22), so e1s is its main arm and e1s_plain the control.
+  e1s:           {flags: {exposure: linear, exposure_reg: 1.0}, input: [Y], solve: e1s, cloud: Y}
+  e1s_plain:     {flags: {}, input: [Y], solve: e1s, cloud: Y}
+  # E1qs (analysis arm of the final experiment): B3s, then the drift check C1g on its output.
+  e1qs:          {flags: {exposure: linear, exposure_reg: 1.0}, input: [Y], solve: e1qs, cloud: Y}
+  e1qs_plain:    {flags: {}, input: [Y], solve: e1qs, cloud: Y}
+  # E1h (section 23.25, Method B from 2026-12-23 18:15 on): the corrections of e1s, made only if loops that they did not use
+  # agree better (heldout_decide.py); E1hqs: then the drift check on a jitter-corrected output.  Trained exactly as e1s.
+  e1h:           {flags: {exposure: linear, exposure_reg: 1.0}, input: [Y], solve: e1h, cloud: Y}
+  e1hqs:         {flags: {exposure: linear, exposure_reg: 1.0}, input: [Y], solve: e1hqs, cloud: Y}
+  # B6 (section 23.42, Method B from 2026-12-26 on): the sixth version of 23.40, which is not told the form of the drift; jitter
+  # as e1h.  Trained exactly as e1h.
+  b6:            {flags: {exposure: linear, exposure_reg: 1.0}, input: [Y], solve: b6, cloud: Y}
+  # A+D and Frozen+D (final experiment, post-hoc addition, user 2026-12-22): Method A (nf) and Frozen with the sensor-depth
+  # L1 loss, weight 0.2, linear ramp over the first 1000 steps (round-1 default, not tuned).  Frozen+D separates the effect
+  # of the depth loss on the map from the pose correction.  The P-map sandbox must expose the depth images: smoke-test first.
+  nf_depth:      {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-3, exposure: linear, exposure_reg: 1.0, depth_loss: 0.2, depth_loss_warmup: 1000}, input: [N], cloud: X}
+  frozen_depth:  {flags: {exposure: linear, exposure_reg: 1.0, depth_loss: 0.2, depth_loss_warmup: 1000}, input: [N], cloud: X}
+  # final experiment 23.16: Method A variants.  Schedules as round 2 (configs/wp4v2: L, H, S, D); +Depth as nf_depth;
+  # +E = round 2's single-pair epipolar term with its frozen lambda (wp4-v2-pose/outputs/lambda.json, 2026-12-15)
+  nf_e:          {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-3, exposure: linear, exposure_reg: 1.0, epipolar: true, epi_lambda: 1.4105213898773524e-04}, input: [N], cloud: X}
+  nf_depth_e:    {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-3, exposure: linear, exposure_reg: 1.0, depth_loss: 0.2, depth_loss_warmup: 1000, epipolar: true, epi_lambda: 1.4105213898773524e-04}, input: [N], cloud: X}
+  nfL_depth_e:   {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-4, pose_trans_lr: 1.0e-4, exposure: linear, exposure_reg: 1.0, depth_loss: 0.2, depth_loss_warmup: 1000, epipolar: true, epi_lambda: 1.4105213898773524e-04}, input: [N], cloud: X}
+  nfS_depth_e:   {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-4, exposure: linear, exposure_reg: 1.0, depth_loss: 0.2, depth_loss_warmup: 1000, epipolar: true, epi_lambda: 1.4105213898773524e-04}, input: [N], cloud: X}
+  nfD_depth_e:   {flags: {pose_opt: SO3xR3, pose_split: true, pose_rot_lr: 1.0e-3, pose_trans_lr: 1.0e-3, pose_damp: true, exposure: linear, exposure_reg: 1.0, depth_loss: 0.2, depth_loss_warmup: 1000, epipolar: true, epi_lambda: 1.4105213898773524e-04}, input: [N], cloud: X}
+  # External RGB-D pipeline (final experiment, section 23.5): ORB-SLAM3 RGB-D on the non-evaluation raw frames, placed onto
+  # X by one SE(3) fit (P-solve mode ext); mapping as Frozen (per-frame exposure gain, poses fixed).
+  ext:           {flags: {exposure: linear, exposure_reg: 1.0}, input: [Y], solve: ext, cloud: Y}

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robust3dgs"
+version = "0.1.0"
+description = "Towards Robust 3D Gaussian Splatting for Robotic Mapping"
+readme = "README.md"
+authors = [
+    {name = "Rongshun Wang"},
+    {name = "Tiancheng Zheng"},
+    {name = "Yiwei Wang"},
+]
+requires-python = ">=3.10"
+dependencies = ["numpy", "pyyaml", "opencv-python-headless", "scipy"]
+
+[project.urls]
+Repository = "https://github.com/Roykoeniig/Robust-3DGS"
+
+[tool.setuptools.package-data]
+"robust3dgs.v4p" = ["image_error_laws.json"]
+
+[project.entry-points."nerfstudio.method_configs"]
+robust-splatfacto = "robust3dgs.methods.config:robust_splatfacto"
+
+[tool.setuptools.packages.find]
+include = ["robust3dgs*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite this software when using the code or experiment tables. Cite the datasets and libraries separately."
+type: software
+title: "Robust-3DGS: Towards Robust 3D Gaussian Splatting for Robotic Mapping"
+authors:
+  - family-names: Wang
+    given-names: Rongshun
+    website: "https://github.com/Roykoeniig"
+  - family-names: Zheng
+    given-names: Tiancheng
+    website: "https://github.com/TCZ1007"
+  - family-names: Wang
+    given-names: Yiwei
+    website: "https://github.com/RyanYiwei"
+repository-code: "https://github.com/Roykoeniig/Robust-3DGS"
+date-released: "2026-12-30"
+keywords:
+  - 3D Gaussian splatting
+  - robotic mapping
+  - RGB-D
+  - camera pose correction
+  - robustness

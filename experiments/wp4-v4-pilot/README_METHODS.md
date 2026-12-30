@@ -345,8 +345,8 @@ B 减其他方法（同一批种子和条件；"成立"和"保持"按规则 23.7
   另外，解算里的旋转对数（`fastpg.so3_log`）在相对旋转与 180° 相差不到 1e-4 rad 时报错；`scripts/real_odometry.py` 的 `half_turns()` 补了这种情况，代码包没有改。
   **2026-12-25 接着做了（规则 23.31 到 23.38，`scripts/real_errors_v5.py`）**：Method B 之后让每个相机自己动，之前去掉离谱的单张，并先由图像决定能不能用。在 41 段满足条件的录像上，有明显漂移的 RGB-D 里程计 35 / 35 段改善，准确位姿都原样返回；五次盲测里最后一次（Replica 6 段）全部通过；GPU 小检查见 README。同一天又做了第六版（规则 23.40），拿掉了事先知道的漂移形式；检验的四条标准全部成立，用户 23:56 定为新的 Method B。
 - **尺度漂移**：同时估尺度和旋转的版本（CPU 阶段的 B4）在 fr3 上有效、在 fr1 上不行，卡在 fr1 那约 1.5% 的尺度差上。诊断已做完（[`outputs/floor_diag/`](outputs/floor_diag/)）：WP2 的预处理没问题，公开的标定修正也消不掉这个差；深度比彩色早约 21 ms 只解释约 10%，其余在参考轨迹自身标称精度的量级。
-- **锁住地图修位姿再重建**：预计只有 +0.1–0.5 dB，暂不做。见 [`reports/先修位姿联合优化还是交替.md`](../../reports/先修位姿联合优化还是交替.md)。
-- **运动连续性约束和机器人数据集**：调研过；机器人数据集 pioneer_slam3 已下载检查（见 [`../../research_notes/机器人数据集可行性/`](../../research_notes/机器人数据集可行性/)），按用户 2026-12-21 的决定暂缓。
+- **锁住地图修位姿再重建**：预计只有 +0.1–0.5 dB，暂不做。见 [`reports/先修位姿联合优化还是交替.md`](../../docs/reports/先修位姿联合优化还是交替.md)。
+- **运动连续性约束和机器人数据集**：调研过；机器人数据集 pioneer_slam3 已下载检查（见 [`../../docs/research_notes/机器人数据集可行性/`](../../docs/research_notes/机器人数据集可行性/)），按用户 2026-12-21 的决定暂缓。
 
 ## 12. 相关文件
 
@@ -357,4 +357,4 @@ B 减其他方法（同一批种子和条件；"成立"和"保持"按规则 23.7
 - [`outputs/final_v23/`](outputs/final_v23/final_v23.md)：完整实验的中期表（验证集）。
 - [`outputs/checks/combo_pkg_check_v23.json`](outputs/checks/combo_pkg_check_v23.json)：24 个位姿 × 光度组合包的交叉核对。
 - [`HANDOFF.md`](HANDOFF.md)：当前状态、自行做的决定、待定问题、环境和踩过的坑。
-- [`../../reports/`](../../reports/)：调研报告；对应笔记在 [`../../research_notes/`](../../research_notes/)。
+- [`../../docs/reports/`](../../docs/reports/)：调研报告；对应笔记在 [`../../docs/research_notes/`](../../docs/research_notes/)。
