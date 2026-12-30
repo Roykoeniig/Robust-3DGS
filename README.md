@@ -94,4 +94,4 @@ Use the following entry to cite the **software and experiment archive**. GitHub 
 
 ## Acknowledgements
 
-The course project report credits Rongshun Wang, Tiancheng Zheng, Yiwei Wang and Xiangtian Shi. The repository preserves the [original experiment history](experiments/README.md#provenance). The project builds on Graphdeco 3DGS, Nerfstudio, gsplat, ORB-SLAM3 and the TUM RGB-D, Replica and Tanks and Temples benchmarks. See [data and software credits](docs/reproduction.md#data-and-software-credits) and [image attribution](assets/README.md#credits) for terms and sources.
+The course project report credits Rongshun Wang, Tiancheng Zheng, Yiwei Wang and Xiangtian Shi. The repository preserves the [original experiment history](experiments/README.md#provenance). See [data and software credits](docs/reproduction.md#data-and-software-credits) and [image attribution](assets/README.md#credits) for terms and sources.
