@@ -2,10 +2,6 @@
 
 # Towards Robust 3D Gaussian Splatting for Robotic Mapping
 
-**[Rongshun Wang](https://github.com/Roykoeniig) · [Tiancheng Zheng](https://github.com/TCZ1007) · [Yiwei Wang](https://github.com/RyanYiwei)**
-
-ETH Zürich · Vision Algorithms for Mobile Robotics · 2026
-
 [Quick start](#quick-start) · [Method](#method) · [Results](#results) · [Data and training](docs/data.md) · [Citation](#citation) · [中文](docs/README.zh.md)
 
 </div>
