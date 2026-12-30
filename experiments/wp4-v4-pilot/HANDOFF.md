@@ -7,7 +7,9 @@
 
 ## 0. 正在运行（新会话先看这里；2026-12-22 03:00 更新，之后多次补充）
 
-**12-30 12:00 补充（最新）**：正在训 Method A 在漂移上的 72 次（规则 23.46，用户要求）：先 L+Depth+E 36 次，约 8 小时，再 H+Depth+E 36 次，约 9 小时；每训完一个种子就在验证集打一次分，表自动拷进仓库。工作副本 WSL `~/wp4v4p/outputs/final_v23/a_drift_20261230/`，日志在里面的 `chain.log`。断了就用同一条命令重新启动，做过的会跳过：`bash ~/wp4v4p/outputs/final_v23/a_drift_20261230/code/run_a_drift.sh wp4v4p_bundle_20261228u`。训完以后：写验证集的判定并提交，再执行 `score_v23.sh wp4v4p_bundle_20261228u test --final`（只会打这 72 个新的）。
+**12-30 12:20 补充（最新）**：用户要求换顺序，先训 H+Depth+E 36 次，再训 L+Depth+E 剩下的 33 次。工作副本换成 WSL `~/wp4v4p/outputs/final_v23/a_drift_20261230b/`，日志在里面的 `chain.log`；断了就用 `bash ~/wp4v4p/outputs/final_v23/a_drift_20261230b/code/run_a_drift.sh wp4v4p_bundle_20261228u` 重新启动，做过的会跳过。训练期间 WSL 里别的程序合计不要超过约 12 GB 内存：11:57 有一次 L 的训练因为另一个会话开了 15 个打分进程、内存用光而被系统结束，已排队重训。其余见下一条。
+
+**12-30 12:00 补充**：正在训 Method A 在漂移上的 72 次（规则 23.46，用户要求）：先 L+Depth+E 36 次，约 8 小时，再 H+Depth+E 36 次，约 9 小时；每训完一个种子就在验证集打一次分，表自动拷进仓库。工作副本 WSL `~/wp4v4p/outputs/final_v23/a_drift_20261230/`，日志在里面的 `chain.log`。断了就用同一条命令重新启动，做过的会跳过：`bash ~/wp4v4p/outputs/final_v23/a_drift_20261230/code/run_a_drift.sh wp4v4p_bundle_20261228u`。训完以后：写验证集的判定并提交，再执行 `score_v23.sh wp4v4p_bundle_20261228u test --final`（只会打这 72 个新的）。
 
 **12-29 15:40 补充**：所有训练和打分都做完了，没有失败，电脑上没有 WP4 的程序在跑。附录的测试集 15:23 打完；附录的数在 [`wp4_final_results/APPENDIX.md`](../../wp4_final_results/APPENDIX.md)，逐项见 `EXPERIMENTS.md` 最后几行。Method B、门槛、标定、判定都不能再改。没有做的：`outputs/final_v23/runs/` 的逐次记录停在 12-25（要更新就运行 `code/collect_final_v23.py`）；尺度漂移没有 ORB-SLAM3 对照；报告等用户说了再改。
 
