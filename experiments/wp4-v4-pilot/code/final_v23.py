@@ -125,6 +125,8 @@ def plan_rows(sub: str):
         return [(c, m) for c in SP.A_L34 for m in SP.A_L34_CONFIGS]
     if sub == "5":                              # 23.45: scale drift, Frozen and Method B
         return [(c, m) for c in SP.SCALE for m in ("frozen", "b6")]
+    if sub == "6":                              # 23.46: Method A (L and H, both with Depth + E) under drift
+        return [(c, m) for c in SP.A_DRIFT for m in SP.A_DRIFT_CONFIGS]
     if sub == "traj":                           # 23.3: CPU-only part of the staggered 3 x 3; prep only, never queued
         return [(c, m) for c in SP.TRAJ_ONLY for m in ("e1h", "b6")]
     raise SystemExit("unknown sub-phase %r" % sub)
@@ -723,7 +725,7 @@ def cmd_train(rows) -> None:
 
 
 def cmd_status() -> None:
-    subs = ["1a", "1b", "1c", "1d", "2", "2x", "3", "4", "5"]
+    subs = ["1a", "1b", "1c", "1d", "2", "2x", "3", "4", "5", "6"]
     for sub in subs:
         n = {}
         for _, k, s, cid, m in all_rows([sub], SP.SEEDS):

@@ -7,7 +7,9 @@
 
 ## 0. 正在运行（新会话先看这里；2026-12-22 03:00 更新，之后多次补充）
 
-**12-29 15:40 补充（最新）**：所有训练和打分都做完了，没有失败，电脑上没有 WP4 的程序在跑。附录的测试集 15:23 打完；附录的数在 [`wp4_final_results/APPENDIX.md`](../../wp4_final_results/APPENDIX.md)，逐项见 `EXPERIMENTS.md` 最后几行。Method B、门槛、标定、判定都不能再改。没有做的：`outputs/final_v23/runs/` 的逐次记录停在 12-25（要更新就运行 `code/collect_final_v23.py`）；尺度漂移没有 ORB-SLAM3 对照；报告等用户说了再改。
+**12-30 12:00 补充（最新）**：正在训 Method A 在漂移上的 72 次（规则 23.46，用户要求）：先 L+Depth+E 36 次，约 8 小时，再 H+Depth+E 36 次，约 9 小时；每训完一个种子就在验证集打一次分，表自动拷进仓库。工作副本 WSL `~/wp4v4p/outputs/final_v23/a_drift_20261230/`，日志在里面的 `chain.log`。断了就用同一条命令重新启动，做过的会跳过：`bash ~/wp4v4p/outputs/final_v23/a_drift_20261230/code/run_a_drift.sh wp4v4p_bundle_20261228u`。训完以后：写验证集的判定并提交，再执行 `score_v23.sh wp4v4p_bundle_20261228u test --final`（只会打这 72 个新的）。
+
+**12-29 15:40 补充**：所有训练和打分都做完了，没有失败，电脑上没有 WP4 的程序在跑。附录的测试集 15:23 打完；附录的数在 [`wp4_final_results/APPENDIX.md`](../../wp4_final_results/APPENDIX.md)，逐项见 `EXPERIMENTS.md` 最后几行。Method B、门槛、标定、判定都不能再改。没有做的：`outputs/final_v23/runs/` 的逐次记录停在 12-25（要更新就运行 `code/collect_final_v23.py`）；尺度漂移没有 ORB-SLAM3 对照；报告等用户说了再改。
 
 **12-27 06:00 补充**：正文的测试集 05:40 打完，没有失败；ORB-SLAM3 加权摆放的测试分数也渲染好了。对照见 [`MAIN_TEXT_TEST_SCORES.md`](MAIN_TEXT_TEST_SCORES.md)，判定不改。结果图已重画（Method A 的 L3、L4 是实线）。编排 v8 自动重启，在跑附录：TTO → `ablation` → `show` → `a_variants` → `schedules` → `robust_plain`；全部训完后手动执行 `score_v23.sh wp4v4p_bundle_20261226t test --final`（只会打还没打过的）。从现在起 Method B、门槛、标定、正文配置都不能改。
 

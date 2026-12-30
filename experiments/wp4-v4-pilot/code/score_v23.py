@@ -50,7 +50,7 @@ EXPOP = FV.FINAL / "expoP"
 EXPOP_TEST = FV.FINAL / "expoP_test"         # 23.2: test views, written once at the very end
 EXPOP_V1 = FV.FINAL / "expoP_v1_input_poses"  # 23.19: P metered at the input poses X (before the fix), kept for the record
 TABLES = FV.FINAL / "tables"
-ALL_SUBS = ["1a", "1b", "1c", "1d", "2", "2x", "3", "4", "5"]
+ALL_SUBS = ["1a", "1b", "1c", "1d", "2", "2x", "3", "4", "5", "6"]
 MAIN_STAGES = ["robust", "combined", "exposure", "levels", "b6_strong", "b6_levels", "followup", "a_levels"]   # 23.44: main text
 
 
@@ -555,6 +555,12 @@ def cmd_table(subs, split: str = "val") -> None:
         for v, nm in (("nfL_depth_e", "L"), ("nfS_depth_e", "S"), ("nfD_depth_e", "D")):
             add("8 Method A variants (report)", "%s: %s+Depth+E - H+Depth+E" % (cid, nm), (cid, v), (cid, "nf_depth_e"),
                 rule=False)
+    for cid in SP.A_DRIFT:                                     # 23.46: added after every test scoring, reported separately
+        rep = "9 Method A under drift (23.46)"
+        for v, nm in (("nfL_depth_e", "L+Depth+E"), ("nf_depth_e", "H+Depth+E")):
+            add(rep, "%s: B - %s" % (cid, nm), (cid, B), (cid, v))
+            add(rep, "%s: %s - Frozen" % (cid, nm), (cid, v), (cid, "frozen"))
+        add(rep, "%s: L+Depth+E - H+Depth+E" % cid, (cid, "nfL_depth_e"), (cid, "nf_depth_e"), rule=False)
     for cid in ("exp3", "exp4", "exp5", "clean"):
         add("4 exposure", "%s: Frozen (gain, P) - plain (N)" % cid, (cid, "frozen"), (cid, "plain"))
     for cid in SP.PLAIN_SET:
